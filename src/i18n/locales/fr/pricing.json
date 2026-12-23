@@ -1,0 +1,348 @@
+{
+  "hero": {
+    "title": "Cinq offres, la bonne capacité",
+    "lead": "Aucun prix n’est calculé par bureau, boutique ou entrepôt\u00A0: la localisation de vos équipes n’est pas un critère de tarification."
+  },
+  "keyFacts": {
+    "engine": "Sector Engine inclus",
+    "extraModule": "Module standard supplémentaire\u00A0: {{amount}} HT/mois"
+  },
+  "overview": {
+    "signUpFor": "S’inscrire à {{plan}}"
+  },
+  "page": {
+    "plansTitle": "Formules",
+    "billingLabel": "Période de facturation",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "annualNote": "Les abonnements annuels SOLO, TPE, BUSINESS et PROFESSIONAL correspondent à 12 mois de service pour le prix de 10 mois.",
+    "announce": "Affichage des prix {{period}}",
+    "periodMonthly": "mensuels",
+    "periodAnnual": "annuels",
+    "perMonth": "/ mois",
+    "perYear": "/ an",
+    "exclTax": "hors taxes",
+    "customQuote": "Sur devis",
+    "priceOnRequest": "Tarifs sur demande",
+    "recommended": "Recommandée",
+    "storageValue": "{{value}} Go",
+    "optionalLead": "Ajoutez des fonctionnalités sectorielles, des utilisateurs et des intégrations selon vos besoins."
+  },
+  "plans": {
+    "solo": {
+      "name": "SOLO",
+      "tagline": "Une base pratique pour les entrepreneurs travaillant seuls.",
+      "included": ["Sector Engine", "Flux de travail et support standard"],
+      "cta": "S’inscrire à SOLO"
+    },
+    "start": {
+      "name": "TPE",
+      "tagline": "Une base pratique pour les petites équipes.",
+      "included": ["Sector Engine", "Flux de travail et support standard"],
+      "cta": "S’inscrire à TPE"
+    },
+    "business": {
+      "name": "BUSINESS",
+      "tagline": "Plus de marge pour les activités en croissance.",
+      "included": ["Sector Engine", "Flux de travail avancés", "Support Standard+"],
+      "cta": "S’inscrire à BUSINESS"
+    },
+    "professional": {
+      "name": "PROFESSIONAL",
+      "tagline": "Une capacité plus large et des fonctionnalités avancées.",
+      "included": ["Sector Engine", "API avancée", "Portail client", "BI avancée"],
+      "cta": "S’inscrire à PROFESSIONAL"
+    },
+    "enterprise": {
+      "name": "ENTERPRISE",
+      "tagline": "Conçue pour les organisations complexes.",
+      "included": ["Capacité sur mesure", "Hébergement", "Engagements de service", "Intégrations"],
+      "cta": "Parler à un expert",
+      "modules": "Sur mesure",
+      "users": "Sur mesure",
+      "entities": "Multi-entités",
+      "storage": "Dimensionné selon vos besoins"
+    }
+  },
+  "compare": {
+    "title": "Comparer les offres",
+    "rows": {
+      "annualBenefit": "Avantage annuel",
+      "trial": "Essai gratuit",
+      "profile": "Sector Profile",
+      "baseConfig": "Configuration sectorielle de base / Sector Engine",
+      "workflows": "Workflows",
+      "api": "API",
+      "portal": "Portail client",
+      "bi": "BI avancée",
+      "hosting": "Hébergement"
+    },
+    "values": {
+      "twoMonthsFree": "2 mois offerts",
+      "contractual": "Contractuel",
+      "fifteenDays": "15 jours",
+      "onRequest": "Sur demande",
+      "baseConfigIncluded": "Inclus — sans supplément",
+      "option": "Option",
+      "included": "Inclus",
+      "workflows": {
+        "standard": "Standard",
+        "advanced": "Avancés",
+        "custom": "Sur mesure"
+      },
+      "api": {
+        "standard": "Standard",
+        "advanced": "Advanced",
+        "enterprise": "Enterprise"
+      },
+      "hosting": {
+        "shared": "Shared",
+        "enterprise": "Dedicated / Sovereign / Hybrid / On-Premise"
+      }
+    }
+  },
+  "principles": {
+    "title": "Comment votre prix est construit",
+    "intro": "La tarification NELIAS BMP sépare la capacité de plateforme de la configuration métier. Le plan définit principalement la capacité, le niveau de service et certaines fonctions avancées\u00A0; le Sector Engine détermine la configuration fonctionnelle pertinente selon le secteur, le profil et les besoins de l’entreprise.",
+    "items": {
+      "plan": {
+        "title": "Plan plateforme",
+        "text": "SOLO, TPE, BUSINESS, PROFESSIONAL ou ENTERPRISE."
+      },
+      "capacity": {
+        "title": "Capacité",
+        "text": "Utilisateurs, entités, stockage et niveaux de service. La localisation physique des utilisateurs n’est pas facturée."
+      },
+      "sector": {
+        "title": "Sector Profile / Sector Pack",
+        "text": "Profondeur métier et configuration sectorielle."
+      },
+      "addons": {
+        "title": "Add-ons",
+        "text": "Capacités fonctionnelles ou techniques complémentaires."
+      },
+      "connectors": {
+        "title": "Connectors",
+        "text": "Intégrations avec des services et systèmes tiers."
+      },
+      "usage": {
+        "title": "Usage",
+        "text": "Consommations variables telles que IA, messaging ou API lorsque pertinent."
+      },
+      "services": {
+        "title": "Services",
+        "text": "Onboarding, migration, formation, conseil et développements spécifiques."
+      }
+    },
+    "formula": "Formule commerciale\u00A0: Plan + Capacité + Sector Pack Premium + Add-ons + Connectors + Stockage supplémentaire + Usage + Services éventuels",
+    "location": "Principe tarifaire\u00A0: NELIAS facture la capacité, la valeur fonctionnelle et la consommation, et non l’adresse physique depuis laquelle l’utilisateur se connecte.",
+    "entities": "Les besoins multi-entités juridiques restent une dimension distincte."
+  },
+  "grow": {
+    "title": "Faites évoluer votre abonnement",
+    "head": {
+      "extension": "Extension",
+      "monthly": "Prix mensuel hors taxes"
+    },
+    "items": {
+      "module": {
+        "label": "Module standard supplémentaire",
+        "value": "{{amount}} par module"
+      },
+      "user": {
+        "label": "Utilisateur supplémentaire",
+        "value": "{{amount}}"
+      },
+      "users5": {
+        "label": "Pack de 5 utilisateurs",
+        "value": "{{amount}}"
+      },
+      "users10": {
+        "label": "Pack de 10 utilisateurs",
+        "value": "{{amount}}"
+      },
+      "entity": {
+        "label": "Entité juridique supplémentaire",
+        "value": "{{amount}}"
+      },
+      "pack": {
+        "label": "Industry+ Pack (bientôt disponible)",
+        "value": "{{amount}} par pack"
+      },
+      "storage": {
+        "label": "Stockage supplémentaire",
+        "value": "Calculé selon la grille de notre partenaire d’hébergement"
+      },
+      "addons": {
+        "label": "Options complémentaires et connecteurs",
+        "value": "Selon le catalogue"
+      }
+    },
+    "professionalNote": "PROFESSIONAL inclut les 14 modules\u00A0: aucun module supplémentaire n’y est facturable.",
+    "example1": "Exemple\u00A0: TPE avec 7 modules = {{base}} + {{extra}} = {{total}} HT/mois.",
+    "example2": "BUSINESS avec 9 modules = {{total}} HT/mois.",
+    "usersRule": "Pour n utilisateurs supplémentaires, le calcul retient la combinaison la moins chère d’utilisateurs à l’unité et de packs. Si BUSINESS avec extensions coûte plus cher que PROFESSIONAL, nous vous le signalons."
+  },
+  "examples": {
+    "title": "Exemples de composition tarifaire",
+    "head": {
+      "profile": "Profil",
+      "composition": "Composition",
+      "total": "Total HT / mois"
+    },
+    "items": {
+      "solo": {
+        "profile": "Coach ou solo-preneur",
+        "composition": "SOLO\u00A0: 1 utilisateur, 4 modules, 10 Go"
+      },
+      "tpe": {
+        "profile": "Petite société de conseil",
+        "composition": "TPE\u00A0: 5 utilisateurs, 6 modules, 10 Go"
+      },
+      "sme": {
+        "profile": "PME de distribution",
+        "composition": "BUSINESS + pack 5 utilisateurs"
+      },
+      "pharmacy": {
+        "profile": "Pharmacie",
+        "composition": "BUSINESS + Sector Pack standard inclus + Customer Portal+"
+      },
+      "multi": {
+        "profile": "Entreprise multi-sites",
+        "composition": "PROFESSIONAL\u00A0: 40 utilisateurs, 50 Go, BI et portail inclus\u00A0; utilisateurs pouvant être répartis sur plusieurs implantations"
+      }
+    }
+  },
+  "addons": {
+    "title": "Add-ons et connectors",
+    "hide": "Masquer les tarifs des add-ons et connectors",
+    "show": "Afficher les tarifs des add-ons et connectors",
+    "head": {
+      "addon": "Add-on",
+      "category": "Catégorie",
+      "price": "Tarif HT / mois",
+      "examples": "Exemples / principe"
+    },
+    "examples": {
+      "standard": "Connecteurs simples et standardisés",
+      "business": "WhatsApp, téléphonie, e-commerce, services métier selon disponibilité",
+      "premium": "Intégrations avancées ou nécessitant maintenance spécifique",
+      "custom": "API propriétaire, banque, assurance, système métier spécifique"
+    }
+  },
+  "thirdParty": "Les coûts facturés par les fournisseurs tiers — SMS, WhatsApp/BSP, paiement, Mobile Money, signature, IA, API — restent distincts et peuvent être refacturés selon la consommation ou le contrat fournisseur.",
+  "enterprisePage": {
+    "intro": "Les offres ENTERPRISE et SOVEREIGN sont dimensionnées sur devis. Elles peuvent intégrer\u00A0: multi-entités, volumes d’utilisateurs élevés, environnement dédié, SSO, SLA, support renforcé, API avancées, intégrations spécifiques, exigences de résidence des données, sauvegarde et reprise adaptées, ainsi que des architectures Dedicated, Sovereign, Hybrid ou On-Premise.",
+    "items": {
+      "enterprise": {
+        "title": "ENTERPRISE",
+        "text": "Architecture et capacité adaptées aux grandes entreprises et groupes."
+      },
+      "sovereign": {
+        "title": "SOVEREIGN",
+        "text": "Résidence des données, infrastructure locale/dédiée et exigences renforcées de maîtrise de l’environnement."
+      },
+      "hybrid": {
+        "title": "HYBRID / ON-PREMISE",
+        "text": "Disponibles lorsque les contraintes techniques, réglementaires ou de sécurité le justifient."
+      }
+    }
+  },
+  "sectors": {
+    "title": "Configurations sectorielles incluses",
+    "body": "La configuration sectorielle de base est incluse dans toutes les offres, sans supplément.",
+    "badge": "Sector Engine",
+    "supportedSectors": "Préconfiguré pour 12 secteurs d’activité",
+    "highlights": {
+      "tailored": {
+        "title": "Adapté à votre activité",
+        "text": "Vocabulaire, formulaires et processus par défaut alignés sur votre métier dès le premier jour."
+      },
+      "zeroFee": {
+        "title": "Sans coût supplémentaire",
+        "text": "Chaque formule inclut sa configuration sectorielle complète, sans aucune licence additionnelle."
+      },
+      "flexible": {
+        "title": "Modules interchangeables",
+        "text": "Remplacez tout module recommandé par un autre module standard dans la limite de votre formule."
+      }
+    }
+  },
+  "packs": {
+    "title": "Industry+ Packs - bientôt disponibles",
+    "intro": "Cinq packs métier approfondis sont prévus. Ils ne sont pas encore disponibles.",
+    "price": "Chacun sera proposé à {{amount}} hors taxes par mois, en complément de l’abonnement.",
+    "head": {
+      "pack": "Pack",
+      "sector": "Secteur",
+      "functions": "Fonctions envisagées"
+    },
+    "items": {
+      "immo": {
+        "name": "NELIAS Immo+",
+        "sector": "Immobilier",
+        "functions": "Gestion locative avancée\u00A0: baux, loyers, échéances, quittancement et suivi des biens."
+      },
+      "courtage": {
+        "name": "NELIAS Courtage+",
+        "sector": "Courtage en assurances",
+        "functions": "Gestion des polices et contrats, commissions, renouvellements, comparateurs et échanges avec assureurs."
+      },
+      "pharma": {
+        "name": "NELIAS Pharma+",
+        "sector": "Pharmacie / officines",
+        "functions": "Traçabilité approfondie des lots, péremptions et processus pharmaceutiques spécialisés, sous réserve de validation réglementaire."
+      },
+      "chantier": {
+        "name": "NELIAS Chantier+",
+        "sector": "BTP / construction",
+        "functions": "Suivi détaillé des chantiers, situations de travaux, retenues de garantie et sous-traitance."
+      },
+      "services": {
+        "name": "NELIAS Services+",
+        "sector": "IT / services",
+        "functions": "Gestion avancée des contrats de services, SLA, interventions et automatisations."
+      }
+    },
+    "notify": "Être prévenu dès leur disponibilité"
+  },
+  "optional": {
+    "groups": {
+      "modules": "Modules standard",
+      "capacity": "Utilisateurs et entités juridiques",
+      "addOns": "Modules complémentaires",
+      "connectors": "Connecteurs"
+    },
+    "items": {
+      "additional-module": "Module standard supplémentaire",
+      "user-1": "Utilisateur supplémentaire",
+      "users-5": "+5 utilisateurs",
+      "users-10": "+10 utilisateurs",
+      "legal-entity": "Entité juridique supplémentaire",
+      "advanced-workflow": "Flux de travail avancés",
+      "advanced-bi": "BI et analyses avancées",
+      "marketing-automation": "Automatisation marketing",
+      "customer-portal-plus": "Portail client+",
+      "field-service-plus": "Service terrain+",
+      "assets-maintenance-plus": "Actifs et maintenance+",
+      "multi-company": "Multi-Company",
+      "data-api-plus": "Data & API Plus",
+      "nelias-ai": "NELIAS AI",
+      "audit-compliance": "Audit et conformité avancés",
+      "connector-standard": "Connecteur standard",
+      "connector-business": "Connecteur Business",
+      "connector-premium": "Connecteur Premium",
+      "connector-custom": "Connecteur sur mesure"
+    },
+    "price": {
+      "fixed": "{{amount}} / mois",
+      "from": "À partir de {{amount}} / mois",
+      "fromPlusUsage": "À partir de {{amount}} / mois + usage",
+      "range": "{{min}}–{{max}} / mois",
+      "includedOr": "Inclus ou {{amount}} / mois",
+      "quote": "Sur devis",
+      "perEntity": "{{amount}} / entité"
+    }
+  },
+  "disclaimer": "Prix indiqués en FCFA, hors taxes applicables. La disponibilité, les fonctionnalités incluses, les services optionnels et les frais de tiers sont sous réserve de confirmation. Certaines configurations nécessitent un devis personnalisé."
+}
