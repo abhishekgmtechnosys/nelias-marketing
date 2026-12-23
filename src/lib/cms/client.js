@@ -6,8 +6,15 @@ export function cmsLanguage(language) {
 
 /** Build only public CMS URLs, preserving the gateway's path prefix. */
 export function cmsUrl(resource, language, params = {}, base = configuredBase) {
-  if (!base || !["home", "bootstrap", "media"].includes(resource)) return null;
-  const url = new URL(base);
+  if (!base || !["home", "page", "bootstrap", "media"].includes(resource)) return null;
+  if (resource === "page" && !/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(params.slug ?? ""))
+    return null;
+  let url;
+  try {
+    url = new URL(base);
+  } catch {
+    return null;
+  }
   if (url.protocol !== "https:" || url.username || url.password) return null;
   url.pathname = url.pathname.replace(/\/+$/, "") + "/" + (resource === "home" ? "page" : resource);
   url.search = new URLSearchParams({
@@ -36,8 +43,12 @@ function record(value) {
   return value && typeof value === "object" && !Array.isArray(value);
 }
 
-export async function fetchCms(resource, language, { signal, base, fetcher = fetch } = {}) {
-  const url = cmsUrl(resource, language, {}, base);
+export async function fetchCms(
+  resource,
+  language,
+  { signal, base, fetcher = fetch, params = {} } = {},
+) {
+  const url = cmsUrl(resource, language, params, base);
   if (!url) return null;
   const response = await fetcher(url, {
     method: "GET",
@@ -48,15 +59,17 @@ export async function fetchCms(resource, language, { signal, base, fetcher = fet
   if (!response.ok) throw new Error(`CMS HTTP ${response.status}`);
   const { message } = await response.json();
   if (message?.lang !== cmsLanguage(language)) throw new Error("Unexpected CMS language");
-  if (resource === "home") {
+  if (resource === "home" || resource === "page") {
     const page = message.page;
     if (
-      page?.page_key !== "home" ||
-      page.status !== "Published" ||
+      (resource === "home" && page?.page_key !== "home") ||
+      (resource === "page" &&
+        (page?.route_path !== params.slug || page?.page_key !== params.slug.slice(1))) ||
+      page?.status !== "Published" ||
       page.is_live_published !== true ||
       !Array.isArray(page.sections)
     )
-      throw new Error("Invalid CMS Home");
+      throw new Error(resource === "home" ? "Invalid CMS Home" : "Invalid CMS Page");
   } else if (!record(message.shell) || !record(message.navigation)) {
     throw new Error("Invalid CMS Bootstrap");
   }
@@ -66,16 +79,16 @@ export async function fetchCms(resource, language, { signal, base, fetcher = fet
 /** Coalesce reads and abort only after the last subscriber releases its request. */
 export function createCmsRequests(read = fetchCms, timeout = 8000) {
   const pending = new Map();
-  return function acquire(resource, language) {
+  return function acquire(resource, language, params = {}) {
     const lang = cmsLanguage(language);
-    const key = resource + ":" + lang;
+    const key = resource + ":" + (params.slug ?? "") + ":" + lang;
     let entry = pending.get(key);
     if (!entry) {
       const controller = new AbortController();
       entry = { controller, users: 0 };
       pending.set(key, entry);
       const timer = setTimeout(() => controller.abort(), timeout);
-      entry.promise = read(resource, lang, { signal: controller.signal }).finally(() => {
+      entry.promise = read(resource, lang, { signal: controller.signal, params }).finally(() => {
         clearTimeout(timer);
         if (pending.get(key) === entry) pending.delete(key);
       });

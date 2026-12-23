@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useAboutTranslation } from "@/hooks/useCms";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Panel } from "@/components/ui/Panel";
@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PullStatement } from "./PullStatement";
 
 export function StorySection() {
-  const { t } = useTranslation();
+  const { t } = useAboutTranslation();
 
   return (
     <Section id="story" tone="default" spacing="lg" aria-labelledby="story-heading">

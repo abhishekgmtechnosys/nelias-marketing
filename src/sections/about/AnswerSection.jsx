@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useAboutTranslation } from "@/hooks/useCms";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,7 +8,7 @@ import { FoundationIllustration } from "./FoundationIllustration";
 
 // TODO(Debass): French is an AI-drafted translation pending native review ("scalable" is rendered "évolutive").
 export function AnswerSection({ tone = "default" }) {
-  const { t } = useTranslation();
+  const { t } = useAboutTranslation();
   const triadItems = t("about:answer.triad", { returnObjects: true }) || [];
 
   return (

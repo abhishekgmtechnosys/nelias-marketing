@@ -1,11 +1,11 @@
-import { useTranslation } from "react-i18next";
+import { useAboutTranslation } from "@/hooks/useCms";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function MissionSection() {
-  const { t } = useTranslation();
+  const { t } = useAboutTranslation();
 
   return (
     <Section id="mission" tone="inverse" spacing="lg" aria-labelledby="mission-heading">

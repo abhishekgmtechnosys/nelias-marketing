@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useAboutTranslation } from "@/hooks/useCms";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -8,7 +8,7 @@ import { VisionRipple } from "./VisionRipple";
 
 // TODO(Debass): the vision statement says "a leading business management platform". It is a vision statement kept as approved; confirm it may be published (the publishing rules ask for evidence behind claims).
 export function VisionSection() {
-  const { t } = useTranslation();
+  const { t } = useAboutTranslation();
 
   return (
     <Section id="vision" tone="default" spacing="lg" aria-labelledby="vision-heading">

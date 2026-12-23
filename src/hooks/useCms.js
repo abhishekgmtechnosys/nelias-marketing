@@ -6,21 +6,23 @@ import { cmsText } from "@/lib/cms/content";
 
 export const ShellContext = createContext(null);
 export const HomeContext = createContext(null);
+export const AboutContext = createContext(null);
 
 /** Each mounted page/layout owns a subscription. Hidden tabs refresh on return. */
-export function useCms(resource) {
+export function useCms(resource, params) {
   const { i18n } = useTranslation();
   const lang = cmsLanguage(i18n.language);
   const { key } = useLocation();
+  const slug = params?.slug ?? "";
   const [result, setResult] = useState(null);
   useEffect(() => {
     let active = true;
     let request;
     function refresh() {
       if (request || document.visibilityState === "hidden") return;
-      request = acquireCms(resource, lang);
+      request = acquireCms(resource, lang, slug ? { slug } : {});
       const finish = (data) => {
-        if (active) setResult({ lang, data });
+        if (active) setResult({ resource, slug, lang, key, data });
         if (active) request.release();
         request = null;
       };
@@ -35,8 +37,12 @@ export function useCms(resource) {
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [resource, lang, key]);
-  const settled = result?.lang === lang;
+  }, [resource, slug, lang, key]);
+  const settled =
+    result?.lang === lang &&
+    result?.resource === resource &&
+    result?.slug === slug &&
+    result?.key === key;
   return {
     data: settled ? result.data : null,
     pending: Boolean(import.meta.env.VITE_CMS_API_BASE_URL) && !settled,
@@ -45,6 +51,12 @@ export function useCms(resource) {
 
 export function useShell() {
   return useContext(ShellContext);
+}
+
+export function useAboutTranslation() {
+  const copy = useContext(AboutContext);
+  const { t } = useTranslation();
+  return { t: (key, options) => copy?.get(key) ?? t(key, options) };
 }
 
 export function useHomeTranslation() {

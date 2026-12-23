@@ -159,3 +159,66 @@ export function homeCopy(message) {
   put("home:seo.description", page.seo?.meta_description);
   return labels;
 }
+
+const aboutTypes = {
+  "about-header": "page_header",
+  "about-story": "story_section",
+  "about-answer": "answer_section",
+  "about-mission": "mission_section",
+  "about-vision": "vision_section",
+  "about-closing": "about_closing",
+};
+
+function aboutSection(page, key) {
+  const section = unique(page?.sections, (item) => item.section_key === key);
+  return section?.is_enabled === true && section.component_type === aboutTypes[key]
+    ? section
+    : undefined;
+}
+
+/** The existing contact action is the only approved About destination. */
+export function aboutContact(page) {
+  return approvedAction(aboutSection(page, "about-closing")?.primary_cta, "/contact");
+}
+
+/** Map the fixed About slots; CMS layout, HTML and theme settings are never rendered. */
+export function aboutCopy(message) {
+  const labels = new Map();
+  if (!message?.page || !["en", "fr"].includes(message.lang)) return labels;
+  const { page, lang } = message;
+  const put = (key, value) => {
+    const label = plain(value);
+    if (label) labels.set(key, label);
+  };
+  const header = aboutSection(page, "about-header");
+  if (header) {
+    put("about:header.title", plain(page.title) ?? header.heading);
+    put("about:header.lead", plain(page.subtitle) ?? header.subheading);
+  }
+  for (const [prefix, fields] of [
+    ["story", ["p1", "p2", "pull", "p3", "question", "p4"]],
+    ["answer", ["p1", "p2", "p3", "philosophy"]],
+    ["mission", ["statement", "p1", "p2", "p3"]],
+    ["vision", ["statement", "p1", "p2", "p3", "pull"]],
+  ]) {
+    const section = aboutSection(page, "about-" + prefix);
+    if (!section) continue;
+    const content = section.content?.[lang];
+    put("about:" + prefix + ".title", plain(section.heading) ?? content?.title);
+    for (const field of fields) put("about:" + prefix + "." + field, content?.[field]);
+    if (prefix === "answer" && Array.isArray(content?.triad) && content.triad.length === 3) {
+      const triad = content.triad.map(plain);
+      if (triad.every(Boolean)) labels.set("about:answer.triad", triad);
+    }
+  }
+  const closing = aboutSection(page, "about-closing");
+  if (closing) {
+    put("about:closing.signature", plain(closing.heading) ?? closing.content?.[lang]?.signature);
+    put("about:closing.ariaLabel", closing.content?.[lang]?.ariaLabel);
+    put("common:cta.contactNeliasTeam", aboutContact(page).label);
+  }
+  // Reuse Seo's existing namespace so unavailable metadata retains the approved fallback.
+  put("seo:about.title", page.seo?.meta_title);
+  put("seo:about.description", page.seo?.meta_description);
+  return labels;
+}

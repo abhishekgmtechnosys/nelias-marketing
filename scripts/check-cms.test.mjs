@@ -7,12 +7,146 @@ import {
   shellDemoLabel,
   navLabel,
   cmsText,
+  aboutCopy,
+  aboutContact,
 } from "../src/lib/cms/content.js";
+import { aboutFixture, locale } from "./fixtures/about-cms.mjs";
 
 const base = "https://cms.example/gateway/";
 const page = { page_key: "home", status: "Published", is_live_published: true, sections: [] };
 const message = { lang: "fr", page };
 const fetchMessage = (payload) => async () => Response.json({ message: payload });
+
+test("About maps all 31 approved keys in each language, including three triad lines", async () => {
+  for (const lang of ["en", "fr"]) {
+    const fixture = aboutFixture(lang);
+    const fetched = await fetchCms("page", lang, {
+      base,
+      params: { slug: "/about" },
+      fetcher: async (url) => {
+        assert.equal(url.href, base + "page?slug=%2Fabout&lang=" + lang);
+        return Response.json({ message: fixture });
+      },
+    });
+    const expected = new Map();
+    for (const [group, fields] of Object.entries(locale(lang, "about")))
+      for (const [key, value] of Object.entries(fields))
+        expected.set(`about:${group}.${key}`, value);
+    expected.set("common:cta.contactNeliasTeam", locale(lang, "common").cta.contactNeliasTeam);
+    expected.set("seo:about.title", locale(lang, "seo").about.title);
+    expected.set("seo:about.description", locale(lang, "seo").about.description);
+    assert.equal(expected.size, 31);
+    assert.deepEqual(aboutCopy(fetched), expected);
+    assert.equal(aboutContact(fetched.page).url, "/contact");
+  }
+});
+
+test("About rejects wrong page identities, incomplete envelopes and unsafe base URLs", async () => {
+  for (const badBase of ["broken", "http://cms.example", "https://user:password@cms.example"])
+    assert.equal(cmsUrl("page", "en", { slug: "/about" }, badBase), null);
+  for (const slug of [undefined, "//evil.example", "/about?lang=fr"])
+    assert.equal(cmsUrl("page", "en", { slug }, base), null);
+  const fixture = aboutFixture("en");
+  for (const override of [
+    { page_key: "home" },
+    { route_path: "/other" },
+    { route_path: undefined },
+    { sections: null },
+    { status: "Draft" },
+    { is_live_published: false },
+  ]) {
+    await assert.rejects(
+      fetchCms("page", "en", {
+        base,
+        params: { slug: "/about" },
+        fetcher: fetchMessage({ ...fixture, page: { ...fixture.page, ...override } }),
+      }),
+    );
+  }
+  for (const payload of [null, {}, { ...fixture, lang: "fr" }])
+    await assert.rejects(
+      fetchCms("page", "en", { base, params: { slug: "/about" }, fetcher: fetchMessage(payload) }),
+    );
+});
+
+test("About missing, duplicated, disabled or malformed slots fall back without altering structure", () => {
+  assert.equal(aboutCopy(null).size, 0);
+  assert.equal(aboutCopy({ page: {}, lang: "en" }).size, 0);
+  for (const mutation of [
+    (s) => {
+      s.is_enabled = false;
+    },
+    (s) => {
+      s.component_type = "unknown";
+    },
+  ]) {
+    const fixture = aboutFixture("en");
+    mutation(fixture.page.sections[1]);
+    assert.equal(aboutCopy(fixture).has("about:story.question"), false);
+  }
+  const fixture = aboutFixture("en");
+  fixture.page.sections.push({ ...fixture.page.sections[1], is_enabled: false });
+  assert.equal(aboutCopy(fixture).has("about:story.title"), false);
+  for (const invalid of [
+    null,
+    {},
+    [],
+    ["a"],
+    ["a", "b", "c", "d"],
+    ["a", "", "c"],
+    ["a", "<b>x</b>", "c"],
+  ]) {
+    const f = aboutFixture("en");
+    f.page.sections[2].content.en.triad = invalid;
+    assert.equal(aboutCopy(f).has("about:answer.triad"), false);
+    assert.equal(aboutCopy(f).has("about:answer.p1"), true);
+  }
+  for (const invalid of [null, {}, "", "<script>x</script>", "{{unsafe}}", "$t(other)"]) {
+    const f = aboutFixture("en");
+    f.page.sections[1].content.en.question = invalid;
+    assert.equal(aboutCopy(f).has("about:story.question"), false);
+  }
+  for (const url of [
+    "javascript:alert(1)",
+    "//evil.example",
+    "https://nelias.app/contact",
+    "/sign-up",
+    null,
+  ]) {
+    const f = aboutFixture("en");
+    f.page.sections[5].primary_cta.url = url;
+    assert.deepEqual(aboutContact(f.page), { url: "/contact" });
+    assert.equal(aboutCopy(f).has("common:cta.contactNeliasTeam"), false);
+  }
+});
+
+test("requests isolate slugs and languages, coalesce active reads and refresh after settlement", async () => {
+  const calls = [];
+  const acquire = createCmsRequests(
+    (resource, lang, { params }) =>
+      new Promise((resolve) => calls.push({ resource, lang, params, resolve })),
+  );
+  const en = acquire("page", "en", { slug: "/about" });
+  const same = acquire("page", "en-US", { slug: "/about" });
+  const fr = acquire("page", "fr", { slug: "/about" });
+  const other = acquire("page", "en", { slug: "/other" });
+  const home = acquire("home", "en");
+  assert.equal(en.promise, same.promise);
+  assert.equal(calls.length, 4);
+  for (const call of calls) call.resolve(call.lang + (call.params.slug ?? "/"));
+  assert.deepEqual(await Promise.all([en.promise, fr.promise, other.promise, home.promise]), [
+    "en/about",
+    "fr/about",
+    "en/other",
+    "en/",
+  ]);
+  for (const request of [en, same, fr, other, home]) request.release();
+  const next = acquire("page", "en", { slug: "/about" });
+  assert.equal(calls.length, 5);
+  calls[4].resolve("updated");
+  assert.equal(await next.promise, "updated");
+  next.release();
+});
 
 test("public reads preserve the prefix, locale and fetch options", async () => {
   assert.equal(cmsUrl("home", "en", {}, ""), null);

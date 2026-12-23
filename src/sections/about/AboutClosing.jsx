@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useAboutTranslation } from "@/hooks/useCms";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,8 +8,8 @@ import { track, EVENTS } from "@/lib/analytics";
 
 // TODO(Debass): the About document has no closing action; the approved button from the earlier PDF (Section 9) is used.
 // TODO(Debass): the closing signature reads "…Your environment, automatically." while the brand promise reads "…automatically configured." Kept exactly as in the document; confirm which one is intended.
-export function AboutClosing() {
-  const { t } = useTranslation();
+export function AboutClosing({ contactUrl = "/contact" }) {
+  const { t } = useAboutTranslation();
 
   return (
     <Section id="closing" tone="tint" spacing="lg" aria-label={t("about:closing.ariaLabel")}>
@@ -22,7 +22,7 @@ export function AboutClosing() {
 
             <div className="shrink-0">
               <Link
-                to="/contact"
+                to={contactUrl}
                 onClick={() =>
                   track(EVENTS.CTA_CLICK, {
                     intent: "contact",
